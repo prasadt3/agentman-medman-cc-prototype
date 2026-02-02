@@ -10,7 +10,8 @@
       "mcp__agentman-skills__open_skill",
       "mcp__agentman-skills__read_skill_file",
       "Bash(git init:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(npm install)"
     ]
   }
 }

@@ -1,6 +1,7 @@
 interface SummaryStatCardProps {
   count: number | string;
   label: string;
+  sublabel?: string; // Directive sublabel (e.g., "Review now")
   status?: 'success' | 'warning' | 'error' | 'info' | 'neutral';
   isActive?: boolean;
   onClick?: () => void;
@@ -9,6 +10,7 @@ interface SummaryStatCardProps {
 export default function SummaryStatCard({
   count,
   label,
+  sublabel,
   status = 'neutral',
   isActive = false,
   onClick
@@ -39,6 +41,9 @@ export default function SummaryStatCard({
     >
       <p className={`text-2xl font-semibold mb-1 ${statusTextColors[status]}`}>{count}</p>
       <p className="text-sm font-medium text-charcoal-800">{label}</p>
+      {sublabel && (
+        <p className="text-xs text-charcoal-800 mt-1">{sublabel}</p>
+      )}
     </div>
   );
 }

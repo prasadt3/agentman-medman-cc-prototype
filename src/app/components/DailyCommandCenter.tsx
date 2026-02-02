@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Search, AlertTriangle, XCircle } from 'lucide-react';
 import { Patient, Action } from '@/types';
 import { mockPatients } from '@/data/mockData';
 import { ViewType, SubViewType } from '@/app/App';
@@ -152,7 +152,8 @@ export default function DailyCommandCenter({
           <div className="grid grid-cols-5 gap-4">
             <SummaryStatCard
               count={stats.scheduled}
-              label="Scheduled"
+              label="Total Scheduled"
+              sublabel="Today's appointments"
               status="neutral"
               isActive={filterStatus === 'all'}
               onClick={() => setFilterStatus('all')}
@@ -160,6 +161,7 @@ export default function DailyCommandCenter({
             <SummaryStatCard
               count={stats.confirmed}
               label="Confirmed"
+              sublabel="Ready for check-in"
               status="info"
               isActive={filterStatus === 'confirmed'}
               onClick={() => setFilterStatus('confirmed')}
@@ -167,20 +169,23 @@ export default function DailyCommandCenter({
             <SummaryStatCard
               count={stats.verified}
               label="Verified"
+              sublabel="Handled by agent"
               status="success"
               isActive={filterStatus === 'verified'}
               onClick={() => setFilterStatus('verified')}
             />
             <SummaryStatCard
               count={stats.needsAction}
-              label="⚠️ Needs Action"
+              label="Blocking Revenue"
+              sublabel={stats.needsAction > 0 ? "Review now" : "All clear"}
               status="warning"
               isActive={filterStatus === 'needs-action'}
               onClick={() => setFilterStatus('needs-action')}
             />
             <SummaryStatCard
               count={stats.failed}
-              label="🔴 Failed"
+              label="At Risk"
+              sublabel={stats.failed > 0 ? "Urgent attention" : "None"}
               status="error"
               isActive={filterStatus === 'failed'}
               onClick={() => setFilterStatus('failed')}

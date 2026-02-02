@@ -1,5 +1,6 @@
 import { Patient } from '@/types';
 import { mockDenials } from '@/data/mockData';
+import { XCircle, AlertTriangle, Clock, Cpu, ArrowLeft, PartyPopper } from 'lucide-react';
 import SummaryStatCard from './SummaryStatCard';
 
 interface DenialManagementViewProps {
@@ -45,10 +46,11 @@ export default function DenialManagementView({
             onClick={onBack}
             className="flex items-center gap-2 text-agentman-500 hover:text-agentman-600 font-medium mb-4"
           >
-            ← Back to Command Center
+            <ArrowLeft className="w-4 h-4" />
+            Back to Command Center
           </button>
           <div className="flex items-center gap-3">
-            <span className="text-3xl">❌</span>
+            <XCircle className="w-8 h-8 text-medical-error" />
             <h1 className="text-3xl font-semibold text-charcoal-950">
               Denials & Appeals Management
             </h1>
@@ -63,21 +65,25 @@ export default function DenialManagementView({
             <SummaryStatCard
               count={denials.length}
               label="Active Denials"
+              sublabel="Blocking revenue"
               status="error"
             />
             <SummaryStatCard
               count={`$${totalValue.toLocaleString()}`}
-              label="At Risk"
+              label="Revenue at Risk"
+              sublabel="Recover with appeals"
               status="warning"
             />
             <SummaryStatCard
               count={deadlineThisWeek}
               label="Deadline This Week"
+              sublabel={deadlineThisWeek > 0 ? "Prioritize these" : "None urgent"}
               status="warning"
             />
             <SummaryStatCard
               count={2}
               label="Ready to Appeal"
+              sublabel="Agent prepared letters"
               status="neutral"
             />
           </div>
@@ -103,7 +109,7 @@ export default function DenialManagementView({
                 <div className={`px-4 py-2 font-semibold flex items-center gap-2 border-l-4 ${
                   isUrgent ? 'border-l-medical-error bg-agentman-75 text-medical-error' : 'border-l-medical-warning bg-agentman-75 text-medical-warning'
                 }`}>
-                  <span>⚠️</span>
+                  <Clock className="w-4 h-4" />
                   <span>
                     DEADLINE: {formatDate(denial.deadline).toUpperCase()} ({daysUntilDeadline} days)
                   </span>
@@ -140,7 +146,7 @@ export default function DenialManagementView({
                   {/* Agent Analysis */}
                   <div className="bg-agentman-75 border-l-4 border-l-agentman-500 p-4 rounded">
                     <div className="flex items-start gap-2 mb-2">
-                      <span className="text-xl">🤖</span>
+                      <Cpu className="w-5 h-5 text-agentman-500 mt-0.5" />
                       <span className="font-semibold text-charcoal-950">Coding Agent Analysis:</span>
                     </div>
                     <p className="text-charcoal-800 ml-7">"{denial.agentAnalysis}"</p>
@@ -167,7 +173,7 @@ export default function DenialManagementView({
         {/* Empty State */}
         {denials.length === 0 && (
           <div className="bg-white border border-slate-200 rounded-lg p-12 text-center">
-            <span className="text-6xl mb-4 block">🎉</span>
+            <PartyPopper className="w-16 h-16 text-medical-success mx-auto mb-4" />
             <p className="text-charcoal-800 text-lg">No active denials - Great work!</p>
           </div>
         )}

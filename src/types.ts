@@ -19,6 +19,8 @@ export interface AgentActivity {
   rawResponse?: string;
 }
 
+export type ActionIconType = 'phone' | 'currency' | 'search' | 'document' | 'clock' | 'shield';
+
 export interface Patient {
   id: string;
   name: string;
@@ -38,7 +40,7 @@ export interface Patient {
     details: string;
   };
   nextAction?: {
-    icon: string;
+    iconType: ActionIconType;
     title: string;
     buttonText: string;
     actionType: string;
@@ -47,7 +49,7 @@ export interface Patient {
 
 export interface Action {
   patient: Patient;
-  icon: string;
+  iconType: ActionIconType;
   title: string;
   issue: string;
   script?: string;

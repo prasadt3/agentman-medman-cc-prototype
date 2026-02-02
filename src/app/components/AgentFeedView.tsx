@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Search, DollarSign, ClipboardList, CheckCircle2, Code, XCircle, Cpu, ArrowLeft, AlertTriangle, Check } from 'lucide-react';
 import { Patient } from '@/types';
 import { mockPatients } from '@/data/mockData';
 import SummaryStatCard from './SummaryStatCard';
@@ -9,6 +9,18 @@ interface AgentFeedViewProps {
   date: Date;
   onBack: () => void;
   onPatientClick: (patient: Patient) => void;
+}
+
+// Get appropriate icon for agent type
+function AgentIcon({ agentType, className }: { agentType: string; className?: string }) {
+  const iconClass = className || "w-6 h-6";
+  if (agentType.includes('Eligibility')) return <Search className={iconClass} />;
+  if (agentType.includes('Benefits')) return <DollarSign className={iconClass} />;
+  if (agentType.includes('Prior Auth')) return <ClipboardList className={iconClass} />;
+  if (agentType.includes('Confirmation')) return <CheckCircle2 className={iconClass} />;
+  if (agentType.includes('Coding')) return <Code className={iconClass} />;
+  if (agentType.includes('Denial')) return <XCircle className={iconClass} />;
+  return <Cpu className={iconClass} />;
 }
 
 export default function AgentFeedView({
@@ -42,16 +54,6 @@ export default function AgentFeedView({
     };
   }, [agentType]);
 
-  const getAgentIcon = (agentType: string) => {
-    if (agentType.includes('Eligibility')) return '🔍';
-    if (agentType.includes('Benefits')) return '💰';
-    if (agentType.includes('Prior Auth')) return '📋';
-    if (agentType.includes('Confirmation')) return '✅';
-    if (agentType.includes('Coding')) return '💻';
-    if (agentType.includes('Denial')) return '❌';
-    return '🤖';
-  };
-
   return (
     <div className="min-h-screen bg-agentman-50">
       {/* Header */}
@@ -61,10 +63,11 @@ export default function AgentFeedView({
             onClick={onBack}
             className="flex items-center gap-2 text-agentman-500 hover:text-agentman-600 font-medium mb-4"
           >
-            ← Back to Command Center
+            <ArrowLeft className="w-4 h-4" />
+            Back to Command Center
           </button>
           <div className="flex items-center gap-3">
-            <span className="text-3xl">{getAgentIcon(agentType)}</span>
+            <AgentIcon agentType={agentType} className="w-8 h-8 text-charcoal-800" />
             <h1 className="text-3xl font-semibold text-charcoal-950">
               {agentType} - Today's Results
             </h1>
@@ -78,22 +81,26 @@ export default function AgentFeedView({
           <div className="grid grid-cols-4 gap-4">
             <SummaryStatCard
               count={agentResults.stats.checked}
-              label="Checked"
+              label="Processed"
+              sublabel="By agent today"
               status="neutral"
             />
             <SummaryStatCard
               count={agentResults.stats.passed}
-              label="✓ Passed"
+              label="Passed"
+              sublabel="No action needed"
               status="success"
             />
             <SummaryStatCard
               count={agentResults.stats.failed}
-              label="❌ Failed"
+              label="Failed"
+              sublabel={agentResults.stats.failed > 0 ? "Action required" : "None"}
               status="error"
             />
             <SummaryStatCard
               count={agentResults.stats.review}
-              label="⚠️ Review"
+              label="Needs Review"
+              sublabel={agentResults.stats.review > 0 ? "Verify these" : "None"}
               status="warning"
             />
           </div>
@@ -116,14 +123,14 @@ export default function AgentFeedView({
                 >
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">❌</span>
+                      <XCircle className="w-6 h-6 text-medical-error" />
                       <div>
                         <span className="font-semibold text-lg text-charcoal-950">{patient.name}</span>
                         <span className="text-charcoal-800 ml-2">| {patient.appointmentTime}</span>
                       </div>
                     </div>
                   </div>
-                  <div className="ml-11 space-y-2">
+                  <div className="ml-9 space-y-2">
                     <p className="text-medical-error font-medium">{activity?.message}</p>
                     {activity?.details && (
                       <p className="text-sm text-charcoal-800">{activity.details}</p>
@@ -162,14 +169,14 @@ export default function AgentFeedView({
                 >
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">⚠️</span>
+                      <AlertTriangle className="w-6 h-6 text-medical-warning" />
                       <div>
                         <span className="font-semibold text-lg text-charcoal-950">{patient.name}</span>
                         <span className="text-charcoal-800 ml-2">| {patient.appointmentTime}</span>
                       </div>
                     </div>
                   </div>
-                  <div className="ml-11 space-y-2">
+                  <div className="ml-9 space-y-2">
                     <p className="text-medical-warning font-medium">{activity?.message}</p>
                     {activity?.details && (
                       <p className="text-sm text-charcoal-800">{activity.details}</p>
@@ -222,7 +229,7 @@ export default function AgentFeedView({
                     onClick={() => onPatientClick(patient)}
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-xl text-medical-success">✓</span>
+                      <Check className="w-5 h-5 text-medical-success" />
                       <span className="font-medium text-charcoal-950">{patient.name}</span>
                       <span className="text-charcoal-800">| {patient.appointmentTime}</span>
                       <span className="text-sm text-medical-success">- {activity?.message}</span>

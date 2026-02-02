@@ -77,11 +77,6 @@ The app has a three-tier view hierarchy managed in `App.tsx`:
 
 ### Design System
 
-Status colors used throughout:
-- Green (#10B981): Success/Completed
-- Amber (#F59E0B): Warning/Needs Attention
-- Red (#EF4444): Failed/Denied
-- Blue (#3B82F6): In Progress
-- Gray (#9CA3AF): Pending/Inactive
+This project follows the Agentman design system. When making UI changes, use the `agentman-styleguide` skill for color palette, component patterns, and styling conventions.
 
-Uses `bg-agentman-50` as the base background color.
+CSS variables are defined in `src/styles/theme.css`.

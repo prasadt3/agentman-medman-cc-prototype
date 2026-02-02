@@ -52,7 +52,7 @@ export const mockPatients: Patient[] = [
       details: 'Policy terminated as of 01/15/2026'
     },
     nextAction: {
-      icon: '📞',
+      iconType: 'phone',
       title: 'Call Patient to Verify Insurance',
       buttonText: 'Start Call Log',
       actionType: 'call'
@@ -166,7 +166,7 @@ export const mockPatients: Patient[] = [
       },
     ],
     nextAction: {
-      icon: '💵',
+      iconType: 'currency',
       title: 'Set Collection Amount',
       buttonText: 'Set Amount',
       actionType: 'collection'
@@ -206,7 +206,7 @@ export const mockPatients: Patient[] = [
       details: 'Medicare returned no active coverage'
     },
     nextAction: {
-      icon: '🔍',
+      iconType: 'search',
       title: 'Verify Member ID',
       buttonText: 'Check ID',
       actionType: 'verify'
